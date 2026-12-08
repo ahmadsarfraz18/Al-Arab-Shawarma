@@ -168,39 +168,40 @@ export const seedData = {
       name: "Shawarma",
       items: [
         {
-          name: "Signature 1998 Shawarma",
-          description: "Our classic hand-pressed chicken shawarma with house sauce.",
+          name: "Signature 1996",
+          description:
+            "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
           price: 450,
         },
         {
           name: "Kids Shawarma",
-          description: "Smaller, milder shawarma made just for kids.",
+          description: "Chicken, Hummus, Tahini, Mixed Salad without pickles salad",
           price: 400,
         },
         {
-          name: "Hittler Spicy",
-          description: "Fiery hot shawarma for true spice lovers.",
+          name: "Hitler Spicy",
+          description:
+            "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread, Jalapeno Sauce",
           price: 470,
         },
         {
           name: "Chicken Cheese",
-          description: "Melted cheese loaded on smoky grilled chicken.",
+          description: "Chicken, Cheese, Hummus, Honey Mustard, Onion, pickle salad, Pita Bread",
           price: 530,
         },
         {
           name: "Tortilla Signature",
-          description:
-            "Crispy tortilla wrap with our signature filling. (If you want the pure Arabic taste)",
+          description: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries",
           price: 650,
         },
         {
           name: "Tortilla Cocktail",
-          description: "Tortilla wrap with a special tangy cocktail twist.",
+          description: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries, Cocktail Sauce",
           price: 650,
         },
         {
           name: "Tortilla Chipotle",
-          description: "Smoky chipotle sauce in a toasted tortilla.",
+          description: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries, Chipotle Sauce",
           price: 650,
         },
       ],
@@ -209,29 +210,38 @@ export const seedData = {
       name: "Wraps",
       items: [
         {
-          name: "Champion Wrap",
-          description: "Loaded champion-size wrap with grilled chicken, zinger fillet & falafel.",
+          name: "Shawarma Chicken / Crispy Chicken Wrap",
+          description: "Shawarma Chicken, Crispy Chicken, Fries, Jalapeno, Falafel",
           price: 700,
         },
         {
           name: "Vegetable Wrap",
-          description: "Garden-fresh veggies in a soft warm wrap.",
+          description:
+            "Hummus, Tahini, Pickles Salad, Olive, Jalapeno, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
           price: 300,
         },
         {
           name: "Falafel Wrap",
-          description: "Crispy falafel with tahini and pickles.",
+          description:
+            "2 Falafel, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
           price: 400,
         },
         {
-          name: "Grill Chicken Cheese Wrap",
-          description: "Flame-grilled chicken with melted cheese.",
+          name: "Grill Chicken Wrap",
+          description: "Grill Chicken, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
           price: 700,
         },
         {
-          name: "Zinger Crispy Roll",
-          description: "Spicy zinger fillet rolled with sauce.",
-          price: 500,
+          name: "Grill Chicken Cheese Wrap",
+          description:
+            "Grill Chicken, Cheese, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
+          price: 700,
+        },
+        {
+          name: "Samo Linia Wrap",
+          description:
+            "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce",
+          price: 450,
         },
       ],
     },
@@ -240,53 +250,28 @@ export const seedData = {
       items: [
         {
           name: "Large Chicken Special",
-          description: "Large platter feast — shareable & loaded.",
+          description: "Chicken Box, Hummus, Garlic Sauce, Mix Salad, pickled salad, 4 Pita Bread",
           price: 1500,
         },
         {
           name: "Medium Chicken Special",
-          description: "Perfect medium platter for two.",
+          description: "Chicken Box, Hummus, Garlic Sauce, Mix Salad, pickled salad, 2 Pita Bread",
           price: 1000,
         },
         {
           name: "Small Chicken Special",
-          description: "Solo platter packed with flavor.",
+          description: "Chicken Box, Hummus, Garlic Sauce, Salad, pickled salad, 1 Pita Bread",
           price: 700,
         },
         {
-          name: "Full Falafel Special",
-          description: "Full falafel platter with hummus & sauces.",
-          price: 1400,
+          name: "Fuze Falafel Special",
+          description: "8 Falafel, Hummus, Garlic Sauce, Mix Salad, pickled salad, 3 Pita Bread",
+          price: 1070,
         },
         {
           name: "Half Falafel Special",
-          description: "Half falafel platter, big on taste.",
+          description: "4 Falafel, Hummus, Garlic Sauce, Mix Salad, pickled salad, 1 Pita Bread",
           price: 750,
-        },
-      ],
-    },
-    {
-      name: "Fast Food",
-      items: [
-        {
-          name: "Al-Arab Grill Burger",
-          description: "Juicy flame-grilled chicken burger.",
-          price: 549,
-        },
-        {
-          name: "Al-Arab Crispy Burger",
-          description: "Golden crispy fried chicken burger.",
-          price: 499,
-        },
-        {
-          name: "Crispy Fried Chicken (Chest)",
-          description: "Tender crispy fried chicken breast.",
-          price: 699,
-        },
-        {
-          name: "Crispy Fried Chicken (Leg)",
-          description: "Juicy crispy fried chicken leg piece.",
-          price: 699,
         },
       ],
     },
@@ -332,21 +317,6 @@ export const seedData = {
           name: "Plain Fries",
           description: "Classic golden plain fries.",
           price: 250,
-        },
-      ],
-    },
-    {
-      name: "Soup",
-      items: [
-        {
-          name: "Chicken Corn Soup",
-          description: "Hot creamy chicken & sweet corn soup.",
-          price: 290,
-        },
-        {
-          name: "Hot & Sour Soup",
-          description: "Tangy spicy hot & sour chicken soup.",
-          price: 340,
         },
       ],
     },

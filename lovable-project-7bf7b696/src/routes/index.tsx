@@ -4,17 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import heroImg from "@/assets/hero-shawarma.jpg";
 import platterImg from "@/assets/platter.jfif";
 import falafelPlatterImg from "@/assets/falafel-platter.jfif";
-import burgerGrillImg from "@/assets/burger-grill.jpg";
-import burgerCrispyImg from "@/assets/burger-crispy.jpg";
-
-import broastChestImg from "@/assets/broast-chest.jpg";
-import broastLegImg from "@/assets/broast-leg.jpg";
 import olivesImg from "@/assets/olives.jpg";
 import cheeseSliceImg from "@/assets/cheese-slice.jpg";
 import spitImg from "@/assets/spit.jpg";
 import wingsImg from "@/assets/wings.jpg";
-import cornSoupImg from "@/assets/corn-soup.jfif";
-import soupImg from "@/assets/soup.jpg";
 import pitaFlatbreadStackImg from "@/assets/pita-flatbread-stack.jpg";
 import garlicToumWhiteBowlImg from "@/assets/garlic-toum-white-bowl.jpg";
 import hummusOliveOilBowlImg from "@/assets/hummus-olive-oil-bowl.jpg";
@@ -48,7 +41,8 @@ import veggieWrapImg from "@/assets/veggie-wrap.jpg";
 import falafelWrapImg from "@/assets/falafel-wrap.jpg";
 
 import grillCheeseWrapImg from "@/assets/grill-cheese-wrap.jpg";
-import zingerRollImg from "@/assets/zinger-roll.jpg";
+import grillChickenWrapImg from "@/assets/wrap.jpg";
+import samoLiniaWrapImg from "@/assets/chicken-corn-wrap.jpg";
 // Fries
 import loadedFriesImg from "@/assets/loaded-fries.jpg";
 import pizzaFriesImg from "@/assets/pizza-fries.jpg";
@@ -357,9 +351,9 @@ const MENU: Item[] = [
   // Shawarma
   {
     id: "s1",
-    name: "Signature 1998 Shawarma",
+    name: "Signature 1996",
     price: 450,
-    desc: "Our classic hand-pressed chicken shawarma with house sauce.",
+    desc: "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
     image: heroImg,
     category: "Shawarma",
   },
@@ -367,15 +361,15 @@ const MENU: Item[] = [
     id: "s2",
     name: "Kids Shawarma",
     price: 400,
-    desc: "Smaller, milder shawarma made just for kids.",
+    desc: "Chicken, Hummus, Tahini, Mixed Salad without pickles salad",
     image: shawarmaKidsImg,
     category: "Shawarma",
   },
   {
     id: "s3",
-    name: "Hittler Spicy",
+    name: "Hitler Spicy",
     price: 470,
-    desc: "Fiery hot shawarma for true spice lovers.",
+    desc: "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread, Jalapeno Sauce",
     image: shawarmaSpicyImg,
     category: "Shawarma",
   },
@@ -383,7 +377,7 @@ const MENU: Item[] = [
     id: "s4",
     name: "Chicken Cheese",
     price: 530,
-    desc: "Melted cheese loaded on smoky grilled chicken.",
+    desc: "Chicken, Cheese, Hummus, Honey Mustard, Onion, pickle salad, Pita Bread",
     image: shawarmaCheeseImg,
     category: "Shawarma",
   },
@@ -391,7 +385,7 @@ const MENU: Item[] = [
     id: "s5",
     name: "Tortilla Signature",
     price: 650,
-    desc: "Crispy tortilla wrap with our signature filling. (If you want the pure Arabic taste)",
+    desc: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries",
     image: tortillaSignatureImg,
     category: "Shawarma",
   },
@@ -399,7 +393,7 @@ const MENU: Item[] = [
     id: "s6",
     name: "Tortilla Cocktail",
     price: 650,
-    desc: "Tortilla wrap with a special tangy cocktail twist.",
+    desc: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries, Cocktail Sauce",
     image: tortillaCocktailImg,
     category: "Shawarma",
   },
@@ -407,16 +401,16 @@ const MENU: Item[] = [
     id: "s7",
     name: "Tortilla Chipotle",
     price: 650,
-    desc: "Smoky chipotle sauce in a toasted tortilla.",
+    desc: "Chicken, Jalapeno, Olive, Ttchi Cucumber, Fries, Chipotle Sauce",
     image: tortillaChipotleImg,
     category: "Shawarma",
   },
   // Wraps / Rolls
   {
-    id: "w2",
-    name: "Champion Wrap",
+    id: "w1",
+    name: "Shawarma Chicken / Crispy Chicken Wrap",
     price: 700,
-    desc: "Loaded champion-size wrap with grilled chicken, zinger fillet & falafel.",
+    desc: "Shawarma Chicken, Crispy Chicken, Fries, Jalapeno, Falafel",
     image: championWrapImg,
     category: "Wraps",
   },
@@ -424,7 +418,7 @@ const MENU: Item[] = [
     id: "w3",
     name: "Vegetable Wrap",
     price: 300,
-    desc: "Garden-fresh veggies in a soft warm wrap.",
+    desc: "Hummus, Tahini, Pickles Salad, Olive, Jalapeno, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
     image: veggieWrapImg,
     category: "Wraps",
   },
@@ -432,24 +426,32 @@ const MENU: Item[] = [
     id: "w4",
     name: "Falafel Wrap",
     price: 400,
-    desc: "Crispy falafel with tahini and pickles.",
+    desc: "2 Falafel, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce, Pita Bread",
     image: falafelWrapImg,
+    category: "Wraps",
+  },
+  {
+    id: "w5",
+    name: "Grill Chicken Wrap",
+    price: 700,
+    desc: "Grill Chicken, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
+    image: grillChickenWrapImg,
     category: "Wraps",
   },
   {
     id: "w6",
     name: "Grill Chicken Cheese Wrap",
     price: 700,
-    desc: "Flame-grilled chicken with melted cheese.",
+    desc: "Grill Chicken, Cheese, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
     image: grillCheeseWrapImg,
     category: "Wraps",
   },
   {
     id: "w7",
-    name: "Zinger Crispy Roll",
-    price: 500,
-    desc: "Spicy zinger fillet rolled with sauce.",
-    image: zingerRollImg,
+    name: "Samo Linia Wrap",
+    price: 450,
+    desc: "Chicken, Hummus, Tahini, Pickles Salad, Mixes Salad, Hot Sauce, Garlic Sauce",
+    image: samoLiniaWrapImg,
     category: "Wraps",
   },
   // Platters
@@ -457,7 +459,7 @@ const MENU: Item[] = [
     id: "p1",
     name: "Large Chicken Special",
     price: 1500,
-    desc: "Large platter feast — shareable & loaded.",
+    desc: "Chicken Box, Hummus, Garlic Sauce, Mix Salad, pickled salad, 4 Pita Bread",
     image: platterImg,
     category: "Platters",
   },
@@ -465,7 +467,7 @@ const MENU: Item[] = [
     id: "p2",
     name: "Medium Chicken Special",
     price: 1000,
-    desc: "Perfect medium platter for two.",
+    desc: "Chicken Box, Hummus, Garlic Sauce, Mix Salad, pickled salad, 2 Pita Bread",
     image: platterImg,
     category: "Platters",
   },
@@ -473,15 +475,15 @@ const MENU: Item[] = [
     id: "p3",
     name: "Small Chicken Special",
     price: 700,
-    desc: "Solo platter packed with flavor.",
+    desc: "Chicken Box, Hummus, Garlic Sauce, Salad, pickled salad, 1 Pita Bread",
     image: platterImg,
     category: "Platters",
   },
   {
     id: "p4",
-    name: "Full Falafel Special",
-    price: 1400,
-    desc: "Full falafel platter with hummus & sauces.",
+    name: "Fuze Falafel Special",
+    price: 1070,
+    desc: "8 Falafel, Hummus, Garlic Sauce, Mix Salad, pickled salad, 3 Pita Bread",
     image: falafelPlatterImg,
     category: "Platters",
   },
@@ -489,42 +491,9 @@ const MENU: Item[] = [
     id: "p5",
     name: "Half Falafel Special",
     price: 750,
-    desc: "Half falafel platter, big on taste.",
+    desc: "4 Falafel, Hummus, Garlic Sauce, Mix Salad, pickled salad, 1 Pita Bread",
     image: falafelPlatterImg,
     category: "Platters",
-  },
-  // Fast Food
-  {
-    id: "f1",
-    name: "Al-Arab Grill Burger",
-    price: 549,
-    desc: "Juicy flame-grilled chicken burger.",
-    image: burgerGrillImg,
-    category: "Fast Food",
-  },
-  {
-    id: "f2",
-    name: "Al-Arab Crispy Burger",
-    price: 499,
-    desc: "Golden crispy fried chicken burger.",
-    image: burgerCrispyImg,
-    category: "Fast Food",
-  },
-  {
-    id: "f6",
-    name: "Crispy Fried Chicken (Chest)",
-    price: 699,
-    desc: "Tender crispy fried chicken breast.",
-    image: broastChestImg,
-    category: "Fast Food",
-  },
-  {
-    id: "f7",
-    name: "Crispy Fried Chicken (Leg)",
-    price: 699,
-    desc: "Juicy crispy fried chicken leg piece.",
-    image: broastLegImg,
-    category: "Fast Food",
   },
   // Wings
   {
@@ -583,23 +552,6 @@ const MENU: Item[] = [
     desc: "Classic golden plain fries.",
     image: plainFriesImg,
     category: "Fries",
-  },
-  // Soup
-  {
-    id: "sp1",
-    name: "Chicken Corn Soup",
-    price: 290,
-    desc: "Hot creamy chicken & sweet corn soup.",
-    image: cornSoupImg,
-    category: "Soup",
-  },
-  {
-    id: "sp2",
-    name: "Hot & Sour Soup",
-    price: 340,
-    desc: "Tangy spicy hot & sour chicken soup.",
-    image: soupImg,
-    category: "Soup",
   },
   // Extras
   {
@@ -822,10 +774,8 @@ const CATEGORIES = [
   "Shawarma",
   "Wraps",
   "Platters",
-  "Fast Food",
   "Wings",
   "Fries",
-  "Soup",
   "Extras",
   "Beverages",
   "Limca Flavoured Drinks",
@@ -835,6 +785,26 @@ const CATEGORIES = [
 // served from the database, and images are matched by name so database-driven
 // items keep their original photos (new items fall back to the hero image).
 const IMAGE_BY_NAME = new Map<string, string>(MENU.map((m) => [m.name, m.image]));
+
+// --- Menu preview (branch: menu-update) -------------------------------------
+// The database is shared with production, so these categories are rendered
+// from the static MENU above instead of the live rows, and the removed
+// sections are dropped entirely. Every other category keeps serving from the
+// database, which keeps its existing prices untouched.
+const MENU_OVERRIDE_CATEGORIES = ["Shawarma", "Wraps", "Platters"] as const;
+const MENU_REMOVED_CATEGORIES = ["Soup", "Soups", "Fast Food"] as const;
+
+function isRemovedCategory(name: string): boolean {
+  return (MENU_REMOVED_CATEGORIES as readonly string[]).includes(name);
+}
+
+function isOverriddenCategory(name: string): boolean {
+  return (MENU_OVERRIDE_CATEGORIES as readonly string[]).includes(name);
+}
+
+function staticItemsFor(category: string): Item[] {
+  return MENU.filter((m) => m.category === category);
+}
 
 type CartLine = { item: Item; size?: string; qty: number; key: string };
 type PaymentMethod = "cod" | "easypaisa" | "bank";
@@ -980,25 +950,53 @@ function Home() {
   const menuItems: Item[] = useMemo(() => {
     const live = liveMenuQuery.data;
     if (!live || live.categories.length === 0) return MENU;
-    return live.categories.flatMap((cat) =>
-      cat.items.map((it) => ({
-        id: `db-${it.id}`,
-        name: it.name,
-        price: it.basePrice,
-        desc: it.description ?? "",
-        image: IMAGE_BY_NAME.get(it.name) ?? heroImg,
-        category: cat.name,
-        sizes: it.variants.length
-          ? it.variants.map((v) => ({ label: v.label, price: v.price }))
-          : undefined,
-      })),
-    );
+
+    const served = new Set<string>();
+    const items: Item[] = [];
+
+    for (const cat of live.categories) {
+      if (isRemovedCategory(cat.name)) continue;
+      if (isOverriddenCategory(cat.name)) {
+        if (served.has(cat.name)) continue;
+        served.add(cat.name);
+        items.push(...staticItemsFor(cat.name));
+        continue;
+      }
+      items.push(
+        ...cat.items.map((it) => ({
+          id: `db-${it.id}`,
+          name: it.name,
+          price: it.basePrice,
+          desc: it.description ?? "",
+          image: IMAGE_BY_NAME.get(it.name) ?? heroImg,
+          category: cat.name,
+          sizes: it.variants.length
+            ? it.variants.map((v) => ({ label: v.label, price: v.price }))
+            : undefined,
+        })),
+      );
+    }
+
+    for (const name of MENU_OVERRIDE_CATEGORIES) {
+      if (!served.has(name)) items.push(...staticItemsFor(name));
+    }
+
+    return items;
   }, [liveMenuQuery.data]);
 
   const categories: string[] = useMemo(() => {
     const live = liveMenuQuery.data;
     if (!live || live.categories.length === 0) return CATEGORIES;
-    return ["All", ...live.categories.map((c) => c.name)];
+
+    const names: string[] = [];
+    for (const c of live.categories) {
+      if (isRemovedCategory(c.name)) continue;
+      if (!names.includes(c.name)) names.push(c.name);
+    }
+    for (const name of MENU_OVERRIDE_CATEGORIES) {
+      if (!names.includes(name)) names.push(name);
+    }
+    return ["All", ...names];
   }, [liveMenuQuery.data]);
 
   const {
@@ -1445,6 +1443,12 @@ function Home() {
               />
             </div>
           </div>
+
+          {filtered.some((m) => m.category === "Platters") && (
+            <p className="mt-6 inline-flex w-fit rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm font-semibold text-brand">
+              All platters with fries Rs: 100 extra
+            </p>
+          )}
 
           <div className="mt-6 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((m) => (
