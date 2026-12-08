@@ -276,21 +276,6 @@ export const seedData = {
       ],
     },
     {
-      name: "Wings",
-      items: [
-        {
-          name: "Crispy Wings (10 pcs)",
-          description: "Ten crispy wings with dipping sauce.",
-          price: 499,
-        },
-        {
-          name: "Al-Arab Spicy Wings (10 pcs)",
-          description: "Fiery spiced wings with house dip.",
-          price: 550,
-        },
-      ],
-    },
-    {
       name: "Fries",
       items: [
         {

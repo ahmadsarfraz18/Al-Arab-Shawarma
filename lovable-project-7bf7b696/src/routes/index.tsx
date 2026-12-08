@@ -7,7 +7,6 @@ import falafelPlatterImg from "@/assets/falafel-platter.jfif";
 import olivesImg from "@/assets/olives.jpg";
 import cheeseSliceImg from "@/assets/cheese-slice.jpg";
 import spitImg from "@/assets/spit.jpg";
-import wingsImg from "@/assets/wings.jpg";
 import pitaFlatbreadStackImg from "@/assets/pita-flatbread-stack.jpg";
 import garlicToumWhiteBowlImg from "@/assets/garlic-toum-white-bowl.jpg";
 import hummusOliveOilBowlImg from "@/assets/hummus-olive-oil-bowl.jpg";
@@ -495,23 +494,6 @@ const MENU: Item[] = [
     image: falafelPlatterImg,
     category: "Platters",
   },
-  // Wings
-  {
-    id: "wg1",
-    name: "Crispy Wings (10 pcs)",
-    price: 499,
-    desc: "Ten crispy wings with dipping sauce.",
-    image: wingsImg,
-    category: "Wings",
-  },
-  {
-    id: "wg2",
-    name: "Al-Arab Spicy Wings (10 pcs)",
-    price: 550,
-    desc: "Fiery spiced wings with house dip.",
-    image: wingsImg,
-    category: "Wings",
-  },
   // Fries
   {
     id: "fr1",
@@ -774,7 +756,6 @@ const CATEGORIES = [
   "Shawarma",
   "Wraps",
   "Platters",
-  "Wings",
   "Fries",
   "Extras",
   "Beverages",
@@ -792,7 +773,7 @@ const IMAGE_BY_NAME = new Map<string, string>(MENU.map((m) => [m.name, m.image])
 // sections are dropped entirely. Every other category keeps serving from the
 // database, which keeps its existing prices untouched.
 const MENU_OVERRIDE_CATEGORIES = ["Shawarma", "Wraps", "Platters"] as const;
-const MENU_REMOVED_CATEGORIES = ["Soup", "Soups", "Fast Food"] as const;
+const MENU_REMOVED_CATEGORIES = ["Soup", "Soups", "Fast Food", "Wings"] as const;
 
 function isRemovedCategory(name: string): boolean {
   return (MENU_REMOVED_CATEGORIES as readonly string[]).includes(name);
