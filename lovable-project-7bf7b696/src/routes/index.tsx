@@ -2238,12 +2238,14 @@ function MenuCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <span className="absolute top-3 right-3 rounded-full bg-gold text-gold-foreground font-bold text-sm px-3 py-1 shadow-gold-glow">
-          {item.sizes ? `From ${fmt(item.sizes[0].price)}` : fmt(item.price)}
-        </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-lg font-bold sm:text-xl">{item.name}</h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="min-w-0 font-display text-lg font-bold sm:text-xl">{item.name}</h3>
+          <span className="shrink-0 whitespace-nowrap text-sm font-bold text-brand sm:text-base">
+            {item.sizes ? `From ${fmt(item.sizes[0].price)}` : fmt(item.price)}
+          </span>
+        </div>
         <p className="mt-1.5 text-sm text-muted-foreground line-clamp-2">{item.desc}</p>
         {item.sizes && (
           <div className="mt-3 flex flex-wrap gap-2">
