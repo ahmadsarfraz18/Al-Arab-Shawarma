@@ -212,7 +212,7 @@ export const seedData = {
         {
           name: "Shawarma Chicken / Crispy Chicken Wrap",
           description: "Shawarma Chicken, Crispy Chicken, Fries, Jalapeno, Falafel",
-          price: 700,
+          price: 500,
         },
         {
           name: "Vegetable Wrap",
@@ -229,13 +229,13 @@ export const seedData = {
         {
           name: "Grill Chicken Wrap",
           description: "Grill Chicken, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
-          price: 700,
+          price: 600,
         },
         {
           name: "Grill Chicken Cheese Wrap",
           description:
             "Grill Chicken, Cheese, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
-          price: 700,
+          price: 650,
         },
         {
           name: "Samo Linia Wrap",

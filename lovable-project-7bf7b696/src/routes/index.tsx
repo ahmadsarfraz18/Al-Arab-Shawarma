@@ -408,7 +408,7 @@ const MENU: Item[] = [
   {
     id: "w1",
     name: "Shawarma Chicken / Crispy Chicken Wrap",
-    price: 700,
+    price: 500,
     desc: "Shawarma Chicken, Crispy Chicken, Fries, Jalapeno, Falafel",
     image: championWrapImg,
     category: "Wraps",
@@ -432,7 +432,7 @@ const MENU: Item[] = [
   {
     id: "w5",
     name: "Grill Chicken Wrap",
-    price: 700,
+    price: 600,
     desc: "Grill Chicken, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
     image: grillChickenWrapImg,
     category: "Wraps",
@@ -440,7 +440,7 @@ const MENU: Item[] = [
   {
     id: "w6",
     name: "Grill Chicken Cheese Wrap",
-    price: 700,
+    price: 650,
     desc: "Grill Chicken, Cheese, Jalapeno, Olive, Fresh Vegetable, Fries, Al Arab Sauce",
     image: grillCheeseWrapImg,
     category: "Wraps",
