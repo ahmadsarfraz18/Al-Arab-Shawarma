@@ -824,6 +824,9 @@ function Home() {
   const [payment, setPayment] = useState<PaymentMethod>("cod");
   const [txnRef, setTxnRef] = useState("");
   const [showTop, setShowTop] = useState(false);
+  // Floating buttons stay out of the way while the menu grid is on screen so
+  // they can never cover a card's price badge or + Add control.
+  const [menuInView, setMenuInView] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [ordering, setOrdering] = useState(false);
@@ -895,7 +898,10 @@ function Home() {
   const mapsEmbedUrl = siteSettings?.contact.mapsEmbedUrl ?? FALLBACK_MAPS_EMBED_URL;
   const mapsDirectionsUrl = siteSettings?.contact.mapsDirectionsUrl ?? FALLBACK_MAPS_DIRECTIONS_URL;
   const restaurantName = siteSettings?.contact.restaurantName ?? FALLBACK_RESTAURANT_NAME;
-  const tagline = siteSettings?.contact.tagline ?? FALLBACK_TAGLINE;
+  // The CMS tagline may carry extra detail after "|" (and can be saved cut off
+  // mid-sentence), so the header and footer only show the lead phrase.
+  const tagline =
+    (siteSettings?.contact.tagline ?? FALLBACK_TAGLINE).split("|")[0].trim() || FALLBACK_TAGLINE;
 
   const restaurantHours =
     siteSettings?.openingHours.restaurant ?? FALLBACK_OPENING_HOURS.restaurant;
@@ -993,6 +999,17 @@ function Home() {
     const onScroll = () => setShowTop(window.scrollY > 600);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const el = document.getElementById("menu");
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => setMenuInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const copy = (text: string, label: string) => {
@@ -1172,16 +1189,16 @@ function Home() {
       {/* NAV */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b border-border/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 py-3">
-            <a href="#home" className="flex min-w-0 items-center gap-4">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 py-3">
+            <a href="#home" className="flex min-w-0 items-center gap-2.5 sm:gap-4">
               <img
                 src={logoSrc}
                 alt={`${restaurantName} logo`}
-                className="h-10 sm:h-11 w-auto aspect-square shrink-0 rounded-full object-cover ring-2 ring-gold/60 shadow-brand bg-ink"
+                className="h-9 sm:h-11 w-auto aspect-square shrink-0 rounded-full object-cover ring-2 ring-gold/60 shadow-brand bg-ink"
                 loading="lazy"
               />
               <span className="min-w-0 flex flex-col justify-center leading-none">
-                <span className="block truncate font-display text-lg sm:text-xl font-extrabold leading-tight">
+                <span className="block truncate font-display text-base sm:text-xl font-extrabold leading-tight">
                   <Brand name={restaurantName} />
                 </span>
                 <span className="mt-1 hidden sm:block truncate text-[10px] uppercase tracking-[0.2em] text-gold/80 font-semibold">
@@ -1199,7 +1216,7 @@ function Home() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCartOpen(true)}
-                className="relative inline-flex items-center gap-2 rounded-full bg-gradient-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground shadow-brand hover:scale-105 transition-transform"
+                className="relative inline-flex items-center gap-2 rounded-full bg-gradient-brand px-3 sm:px-4 py-2.5 text-sm font-semibold text-brand-foreground shadow-brand hover:scale-105 transition-transform"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span className="hidden sm:inline">Cart</span>
@@ -2171,24 +2188,26 @@ function Home() {
         </DialogContent>
       </Dialog>
 
-      {/* FLOATING BUTTONS */}
-      <a
-        href={`https://wa.me/${whatsappNumber}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="WhatsApp"
-        className="fixed bottom-6 right-6 z-40 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-white shadow-2xl hover:scale-110 transition-transform animate-float"
-      >
-        <MessageCircle className="h-6 w-6" />
-        <span className="absolute inset-0 rounded-full ring-4 ring-whatsapp/40 animate-ping" />
-      </a>
-      {showTop && (
+      {/* FLOATING BUTTONS — hidden while the menu grid is on screen */}
+      {!menuInView && (
+        <a
+          href={`https://wa.me/${whatsappNumber}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="WhatsApp"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full bg-whatsapp text-white shadow-2xl hover:scale-110 transition-transform animate-float"
+        >
+          <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />
+          <span className="absolute inset-0 rounded-full ring-4 ring-whatsapp/40 animate-ping" />
+        </a>
+      )}
+      {!menuInView && showTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-24 right-6 z-40 grid h-12 w-12 place-items-center rounded-full bg-ink text-cream shadow-2xl hover:scale-110 transition-transform"
+          className="fixed bottom-[4.75rem] right-4 sm:bottom-24 sm:right-6 z-30 grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-full bg-ink text-cream shadow-2xl hover:scale-110 transition-transform"
         >
-          <ArrowUp className="h-5 w-5" />
+          <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       )}
     </div>
@@ -2219,9 +2238,6 @@ function MenuCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 rounded-full bg-ink/70 text-cream text-[10px] uppercase tracking-wider px-2.5 py-1 backdrop-blur">
-          {item.category}
-        </span>
         <span className="absolute top-3 right-3 rounded-full bg-gold text-gold-foreground font-bold text-sm px-3 py-1 shadow-gold-glow">
           {item.sizes ? `From ${fmt(item.sizes[0].price)}` : fmt(item.price)}
         </span>
